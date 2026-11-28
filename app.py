@@ -2,6 +2,8 @@
 from flask import Flask, render_template, request, jsonify
 import sympy as sp
 import math
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 from math_engine import generate_series, x
 from expression_parser import parse_function
@@ -10,6 +12,27 @@ from graph_engine import generate_graph
 app = Flask(__name__)
 
 app.config["MAX_CONTENT_LENGTH"] = 4096
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    storage_uri="memory://"
+)
+
+
+@app.errorhandler(429)
+def rate_limit_error(error):
+    return jsonify({
+        "success": False,
+        "error": "Too many requests. Please wait and try again."
+    }), 429
+
+
+@app.errorhandler(413)
+def request_size_error(error):
+    return jsonify({
+        "success": False,
+        "error": "Request is too large."
+    }), 413
 
 
 @app.route("/")
@@ -18,6 +41,7 @@ def home():
 
 
 @app.route("/calculate", methods=["POST"])
+@limiter.limit("120 per minute")
 def calculate():
 
     try:
