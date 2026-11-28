@@ -81,7 +81,45 @@ def parse_function(expression):
     if sum(1 for _ in ast.walk(tree)) > 100:
         raise ValueError("Expression is too complex.")
 
-    return convert_node(tree.body)
+    validate_tree(tree.body)
+return convert_node(tree.body)
+
+def validate_tree(node, depth=0):
+
+    if depth > 12:
+        raise ValueError("Expression nesting is too deep.")
+
+    if isinstance(node, ast.Constant):
+        if type(node.value) not in (int, float):
+            raise ValueError("Invalid number.")
+
+        if not -1000000 <= node.value <= 1000000:
+            raise ValueError("Number is outside the allowed range.")
+
+    if isinstance(node, ast.BinOp):
+        if isinstance(node.op, ast.Pow):
+            exponent = node.right
+
+            if isinstance(exponent, ast.UnaryOp):
+                exponent = exponent.operand
+
+            if isinstance(exponent, ast.Constant):
+                if type(exponent.value) not in (int, float):
+                    raise ValueError("Invalid exponent.")
+
+                if abs(exponent.value) > 20:
+                    raise ValueError("Exponent is too large.")
+
+            elif not (
+                isinstance(exponent, ast.Name)
+                and exponent.id == "x"
+            ):
+                raise ValueError(
+                    "Use a simple numeric exponent or x."
+                )
+
+    for child in ast.iter_child_nodes(node):
+        validate_tree(child, depth + 1)
 
 
 def convert_node(node):
