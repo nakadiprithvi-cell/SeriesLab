@@ -1,0 +1,1085 @@
+/* =========================================
+   SERIESLAB — FINAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  --background: #090e19;
+  --surface: #111a2b;
+  --surface-dark: #0c1322;
+  --surface-hover: #1b2940;
+  --border: #25334b;
+  --primary: #3b82f6;
+  --primary-light: #93c5fd;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 18px 4%;
+  background: var(--surface-dark);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  border-radius: 12px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.7px;
+}
+
+.brand span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.navigation {
+  display: flex;
+  grid-column: 2;
+  justify-self: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 20px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.nav-button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.nav-button.active {
+  background: #172b49;
+  color: var(--primary-light);
+}
+
+.project-label {
+  display: none;
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.app-container {
+  width: 94%;
+  max-width: 1600px;
+  margin: auto;
+  min-height: 80vh;
+}
+
+.page,
+.workspace,
+.configuration-panel,
+.solution-panel {
+  min-width: 0;
+}
+
+.page-heading {
+  padding: 38px 0 28px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--primary-light);
+  font-weight: 600;
+}
+
+.page-heading h1,
+.page-heading h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.2;
+  margin: 10px 0;
+  letter-spacing: -1.5px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  min-width: 0;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-number {
+  background: #172b49;
+  color: var(--primary-light);
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.panel-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.panel-heading p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.configuration-panel {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+/* =========================================
+   INPUT CONTROLS
+========================================= */
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #cbd5e1;
+  margin: 17px 0 7px;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-dark);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+input:disabled {
+  color: var(--muted);
+  opacity: 0.65;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.input-help {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.separator {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0 6px;
+}
+
+.primary-button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.primary-button:hover {
+  background: #2563eb;
+}
+
+.secondary-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px;
+  background: #172338;
+  color: var(--primary-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.secondary-button:hover {
+  background: #20314d;
+}
+
+.panel-note {
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
+  margin-top: 14px;
+}
+
+/* =========================================
+   SCIENTIFIC KEYBOARD
+========================================= */
+
+.math-preview {
+  background: var(--surface-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 10px;
+  padding: 14px;
+  font-size: 19px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.math-keyboard {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.math-key {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #1b2940;
+  color: var(--text);
+  padding: 7px 1px;
+  min-height: 36px;
+  font-size: 11px;
+}
+
+.math-key:hover {
+  background: #2a4061;
+  border-color: var(--primary);
+}
+
+.math-key.special {
+  background: #172554;
+  color: var(--primary-light);
+}
+
+.math-key.danger {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+/* =========================================
+   MATHEMATICAL SOLUTIONS
+========================================= */
+
+.solution-panel {
+  min-height: 520px;
+}
+
+#result {
+  width: 100%;
+  min-width: 0;
+  color: var(--muted);
+}
+
+#result.textbook-result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  align-items: stretch;
+  color: var(--text);
+}
+
+.solution-step {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-dark);
+  min-width: 0;
+}
+
+.solution-heading {
+  color: var(--primary-light);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.solution-equation {
+  color: var(--text);
+  font-size: 18px;
+  padding: 3px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.solution-equation mjx-container {
+  margin: 12px 0 !important;
+}
+
+.solution-explanation {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.final-answer-box {
+  background: #142b48;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.final-answer-box .solution-equation {
+  font-size: 21px;
+  color: #bfdbfe;
+}
+
+.empty-state {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.empty-symbol {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  background: #172b49;
+  border-radius: 20px;
+  color: var(--primary-light);
+  font-size: 38px;
+}
+
+.empty-state h3 {
+  margin: 20px 0 4px;
+  color: var(--text);
+}
+
+.empty-state p {
+  max-width: 340px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================================
+   MATHEMATICAL FOUNDATIONS
+========================================= */
+
+.foundation-grid,
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.foundation-card {
+  padding: 26px;
+  min-width: 0;
+}
+
+.foundation-card h2,
+.learning-card h3 {
+  font-size: 22px;
+  margin: 14px 0;
+  color: var(--text);
+}
+
+.foundation-card p,
+.learning-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.foundation-equation,
+.formula-display {
+  margin-top: 20px;
+  padding: 16px 10px;
+  background: var(--surface-dark);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #e2e8f0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.foundation-applications {
+  padding-left: 20px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.foundation-applications li::marker {
+  color: #60a5fa;
+}
+
+.foundation-note {
+  margin-top: 20px;
+  padding: 20px 26px;
+  border-left: 3px solid #60a5fa;
+}
+
+.foundation-note h3 {
+  margin: 0 0 10px;
+}
+
+.foundation-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   GRAPHICAL ANALYSIS
+========================================= */
+
+#visualise-page .page-heading {
+  margin-bottom: 20px;
+}
+
+#graph-workspace {
+  min-width: 0;
+}
+
+#graph-workspace > .panel {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.graph-summary {
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+
+.graph-summary h3 {
+  font-size: 24px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.graph-summary p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.graph-polynomial {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--surface-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--primary-light);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.graph-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+.statistic-card {
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 16px 18px;
+  margin: 0;
+}
+
+.statistic-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.statistic-card h3 {
+  font-size: clamp(16px, 1.7vw, 24px);
+  font-weight: 600;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+#graph-actual {
+  color: #34d399;
+}
+
+#graph-approximate {
+  color: #60a5fa;
+}
+
+#graph-error {
+  color: #fbbf24;
+}
+
+#graph-relative {
+  color: #cbd5e1;
+}
+
+.graph-panel {
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+
+.graph-panel h3 {
+  margin: 0 0 5px;
+}
+
+.graph-panel p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+#graph-container {
+  width: 100%;
+  height: 380px;
+  min-width: 0;
+}
+
+#error-graph {
+  width: 100%;
+  height: 280px;
+  min-width: 0;
+}
+
+.error-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.error-panel[open] summary {
+  margin-bottom: 16px;
+}
+
+/* =========================================
+   LIVE EXPERIMENT CONTROLS
+========================================= */
+
+.live-controls {
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  width: auto;
+}
+
+.live-controls-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.live-controls-heading h3 {
+  margin: 0;
+}
+
+#reset-experiment {
+  background: #1b2940;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+#reset-experiment:hover {
+  background: #253650;
+}
+
+.live-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.live-control {
+  min-width: 0;
+}
+
+.live-control label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.live-control label span {
+  color: var(--primary-light);
+  background: #172b49;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-weight: 600;
+}
+
+.live-control input[type="range"] {
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+#live-evaluation {
+  accent-color: #fbbf24;
+}
+
+.live-control small {
+  display: block;
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+#live-status {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+/* =========================================
+   GRAPH OPTIONS
+========================================= */
+
+.graph-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.graph-option {
+  min-width: 0;
+}
+
+.graph-option label {
+  display: block;
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.graph-option select {
+  width: 100%;
+  background: var(--surface-dark);
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+/* =========================================
+   PROJECT CREDITS
+========================================= */
+
+.project-credits {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  margin: 24px auto 0;
+  padding: 16px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.project-credits p {
+  width: 100%;
+  text-align: center;
+  margin: 3px 0;
+}
+
+.project-credits strong {
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.project-credits p:last-child {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 24px;
+  padding: 24px 4%;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .navbar {
+    gap: 16px;
+  }
+
+  .nav-button {
+    padding: 10px 16px;
+  }
+
+  .workspace {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 760px) {
+  .navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 16px;
+    gap: 14px;
+    position: static;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .navigation {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .nav-button {
+    padding: 12px 6px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .app-container {
+    width: calc(100% - 24px);
+  }
+
+  .page-heading {
+    padding: 22px 0 18px;
+  }
+
+  .page-heading h1,
+  .page-heading h2 {
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -0.7px;
+  }
+
+  .page-heading p {
+    font-size: 13px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .workspace,
+  .foundation-grid,
+  .learning-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .configuration-panel {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  input,
+  select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    min-height: 44px;
+  }
+
+  .math-keyboard {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .math-key {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .solution-panel {
+    min-height: 280px;
+  }
+
+  .solution-step {
+    padding: 12px;
+  }
+
+  .solution-equation {
+    font-size: 15px;
+  }
+
+  .final-answer-box .solution-equation {
+    font-size: 17px;
+  }
+
+  .empty-state {
+    min-height: 220px;
+    padding: 16px;
+  }
+
+  .foundation-card,
+  .foundation-note {
+    padding: 18px;
+  }
+
+  .foundation-card h2 {
+    font-size: 19px;
+  }
+
+  .foundation-equation {
+    font-size: 14px;
+  }
+
+  .graph-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statistic-card {
+    padding: 14px;
+  }
+
+  .live-control-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .live-control input[type="range"] {
+    height: 36px;
+    min-height: 36px;
+  }
+
+  .graph-summary,
+  .graph-panel,
+  .live-controls {
+    padding: 14px;
+  }
+
+  .graph-summary h3 {
+    font-size: 19px;
+  }
+
+  .graph-panel h3 {
+    font-size: 16px;
+  }
+
+  #reset-experiment {
+    min-height: 44px;
+  }
+
+  #graph-container {
+    height: 340px;
+  }
+
+  #error-graph {
+    height: 260px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    margin-top: 24px;
+    padding: 20px 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .graph-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .graph-option select {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   SMALL SMARTPHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .panel {
+    padding: 12px;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+  }
+
+  .math-key {
+    font-size: 11px;
+  }
+
+  .input-grid {
+    gap: 8px;
+  }
+
+  .statistic-card {
+    padding: 10px;
+  }
+
+  .statistic-card h3 {
+    font-size: 15px;
+  }
+}

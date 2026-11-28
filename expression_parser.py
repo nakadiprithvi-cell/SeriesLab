@@ -1,0 +1,219 @@
+
+import ast
+import sympy as sp
+
+from math_engine import x
+
+
+# Supported mathematical functions
+
+FUNCTIONS = {
+    # Trigonometric
+    "sin": sp.sin,
+    "cos": sp.cos,
+    "tan": sp.tan,
+    "sec": sp.sec,
+    "cosec": sp.csc,
+    "csc": sp.csc,
+    "cot": sp.cot,
+
+    # Inverse trigonometric
+    "asin": sp.asin,
+    "acos": sp.acos,
+    "atan": sp.atan,
+    "asec": sp.asec,
+    "acosec": sp.acsc,
+    "acsc": sp.acsc,
+    "acot": sp.acot,
+
+    # Hyperbolic
+    "sinh": sp.sinh,
+    "cosh": sp.cosh,
+    "tanh": sp.tanh,
+    "sech": sp.sech,
+    "cosech": sp.csch,
+    "csch": sp.csch,
+    "coth": sp.coth,
+
+    # Other functions
+    "exp": sp.exp,
+    "log": sp.log,
+    "ln": sp.log,
+    "sqrt": sp.sqrt
+}
+
+# Supported variables and constants
+
+CONSTANTS = {
+    "x": x,
+    "pi": sp.pi,
+    "e": sp.E
+}
+
+
+def parse_function(expression):
+
+    expression = expression.strip()
+
+    if not expression:
+        raise ValueError("Please enter a function.")
+
+    if len(expression) > 150:
+        raise ValueError("Expression is too long.")
+
+    # Convert mathematical symbols
+
+    expression = expression.replace("^", "**")
+    expression = expression.replace("×", "*")
+    expression = expression.replace("÷", "/")
+    expression = expression.replace("−", "-")
+    expression = expression.replace("π", "pi")
+
+    try:
+        tree = ast.parse(expression, mode="eval")
+
+    except SyntaxError:
+        raise ValueError(
+            "Invalid mathematical expression. "
+            "Check brackets and multiplication signs."
+        )
+
+    if sum(1 for _ in ast.walk(tree)) > 100:
+        raise ValueError("Expression is too complex.")
+
+    return convert_node(tree.body)
+
+
+def convert_node(node):
+
+    # Numbers
+
+    if isinstance(node, ast.Constant):
+
+        if type(node.value) in (int, float):
+
+            if abs(node.value) > 1000000:
+                raise ValueError("Number is too large.")
+
+            return sp.Rational(str(node.value))
+
+        raise ValueError("Invalid number.")
+
+
+    # Variables and constants
+
+    if isinstance(node, ast.Name):
+
+        if node.id in CONSTANTS:
+            return CONSTANTS[node.id]
+
+        raise ValueError(
+            f"Unknown variable: {node.id}"
+        )
+
+
+    # Mathematical operations
+
+    if isinstance(node, ast.BinOp):
+
+        left = convert_node(node.left)
+        right = convert_node(node.right)
+
+        if isinstance(node.op, ast.Add):
+            return sp.Add(left, right, evaluate=False)
+
+        if isinstance(node.op, ast.Sub):
+            return sp.Add(
+                left, sp.Mul(-1, right),
+                evaluate=False
+            )
+
+        if isinstance(node.op, ast.Mult):
+            return sp.Mul(left, right, evaluate=False)
+
+        if isinstance(node.op, ast.Div):
+            return sp.Mul(
+                left,
+                sp.Pow(right, -1, evaluate=False),
+                evaluate=False
+            )
+
+        if isinstance(node.op, ast.Pow):
+
+            if right.is_number:
+
+                if right.count_ops() > 3:
+                    raise ValueError("Exponent is too complex.")
+
+                if right.is_real is not True:
+                    raise ValueError("Invalid exponent.")
+
+                if abs(float(right)) > 100:
+                    raise ValueError("Exponent is too large.")
+
+            return sp.Pow(left, right, evaluate=False)
+
+
+    # Positive and negative signs
+
+    if isinstance(node, ast.UnaryOp):
+
+        value = convert_node(node.operand)
+
+        if isinstance(node.op, ast.USub):
+            return sp.Mul(-1, value, evaluate=False)
+
+        if isinstance(node.op, ast.UAdd):
+            return value
+
+
+    # Mathematical functions
+
+    if isinstance(node, ast.Call):
+
+        if (
+            isinstance(node.func, ast.Name)
+            and node.func.id in FUNCTIONS
+            and len(node.args) == 1
+            and not node.keywords
+        ):
+
+            function = FUNCTIONS[node.func.id]
+
+            argument = convert_node(node.args[0])
+
+            return function(argument, evaluate=False)
+
+
+    raise ValueError(
+        "Unsupported mathematical expression."
+    )
+
+
+# Test the expression parser
+
+if __name__ == "__main__":
+
+    examples = [
+        "sin(x)",
+        "sin(2*x)",
+        "e^x",
+        "x^4+3*x^2+1",
+        "log(1+x)",
+        "sqrt(1+x)",
+        "exp(x)*sin(x)",
+        "1/(1+x^2)",
+        "atan(x)"
+    ]
+
+    for example in examples:
+
+        try:
+            result = parse_function(example)
+
+            print("Input:", example)
+            print("Parsed:", result)
+            print()
+
+        except ValueError as error:
+            print(error)

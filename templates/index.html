@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>SeriesLab | Taylor &amp; Maclaurin Series</title>
+    <link rel="stylesheet" href="/static/style.css" />
+
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [["\\(", "\\)"]],
+          displayMath: [["\\[", "\\]"]],
+        },
+        svg: {
+          fontCache: "global",
+        },
+      };
+    </script>
+
+    <script
+      defer
+<script defer src="{{ url_for('static', filename='libs/tex-svg.js') }}"></script>    ></script>
+  </head>
+  <script
+    defer
+    src="{{ url_for('static', filename='libs/plotly.min.js') }}"
+  ></script>
+  <body>
+    <!-- Navigation Bar -->
+
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">Σ</div>
+
+        <div>
+          <h1>SeriesLab</h1>
+          <span>Taylor & Maclaurin Series</span>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <button class="nav-button" data-page="learn">Theory</button>
+        <button class="nav-button active" data-page="solver">Solver</button>
+
+        <button class="nav-button" data-page="visualise">Visualise</button>
+      </nav>
+
+      <div class="project-label"></div>
+    </header>
+
+    <!-- Main Application -->
+
+    <main class="app-container">
+      <!-- Solver Page -->
+
+      <section id="solver-page" class="page">
+        <div class="page-heading">
+          <div class="eyebrow">INTERACTIVE MATHEMATICS</div>
+
+          <h2>Explore Series Expansions.</h2>
+
+          <p>Solve, understand and visualise Taylor and Maclaurin series.</p>
+        </div>
+
+        <div class="workspace">
+          <!-- Configuration Panel -->
+
+          <aside class="panel configuration-panel">
+            <div class="panel-heading">
+              <span class="section-number">01</span>
+
+              <div>
+                <h3>Configure Experiment</h3>
+                <p>Define your mathematical problem</p>
+              </div>
+            </div>
+
+            <label for="example"> Quick Examples </label>
+
+            <select id="example">
+              <option value="">Choose an example</option>
+
+              <option value="sin(x)">Sine function</option>
+
+              <option value="cos(x)">Cosine function</option>
+
+              <option value="e^x">Exponential function</option>
+
+              <option value="log(1+x)">Logarithmic function</option>
+
+              <option value="sqrt(1+x)">Square root function</option>
+
+              <option value="exp(x)*sin(x)">Product of functions</option>
+
+              <option value="1/(1+x^2)">Rational function</option>
+            </select>
+
+            <label for="function"> Mathematical Function </label>
+
+            <input
+              type="text"
+              id="function"
+              value="sin(x)"
+              placeholder="Enter f(x)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+
+            <div id="math-preview" class="math-preview">f(x) = sin(x)</div>
+
+            <button type="button" id="toggle-keyboard" class="secondary-button">
+              Scientific Keyboard
+            </button>
+
+            <div id="math-keyboard" class="math-keyboard" hidden></div>
+
+            <small class="input-help">
+              Use the scientific keyboard or enter your own expression. Angles
+              are measured in radians.
+            </small>
+
+            <div class="separator"></div>
+
+            <label for="method"> Expansion Method </label>
+
+            <select id="method">
+              <option value="maclaurin">Maclaurin Series</option>
+
+              <option value="taylor">Taylor Series</option>
+            </select>
+
+            <div class="input-grid">
+              <div>
+                <label for="center"> Expansion Point (a) </label>
+
+                <input
+                  type="number"
+                  id="center"
+                  value="0"
+                  step="any"
+                  disabled
+                />
+              </div>
+
+              <div>
+                <label for="degree"> Polynomial Degree </label>
+
+                <input type="number" id="degree" value="5" min="0" max="8" />
+              </div>
+            </div>
+
+            <label for="evaluation"> Evaluation Point (x) </label>
+
+            <input type="number" id="evaluation" value="0.5" step="any" />
+
+            <button type="button" id="calculate" class="primary-button">
+              Generate Solution →
+            </button>
+
+            <div class="panel-note">
+              Symbolic differentiation powered by Python and SymPy.
+            </div>
+          </aside>
+
+          <!-- Mathematical Solution -->
+
+          <section class="panel solution-panel">
+            <div class="panel-heading">
+              <span class="section-number">02</span>
+
+              <div>
+                <h3>Mathematical Solution</h3>
+                <p>Step-by-step textbook explanation</p>
+              </div>
+            </div>
+
+            <div id="result">
+              <div class="empty-state">
+                <div class="empty-symbol">∫</div>
+
+                <h3>Ready to explore?</h3>
+
+                <p>
+                  Enter a mathematical function and generate its series
+                  expansion.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Learn Page -->
+
+      <section id="learn-page" class="page" hidden>
+        <div class="page-heading">
+          <h1>Mathematical Foundations</h1>
+
+          <p>Understanding functions through polynomial approximations.</p>
+        </div>
+
+        <div class="foundation-grid">
+          <article class="panel foundation-card">
+            <div class="eyebrow">01 / TAYLOR SERIES</div>
+
+            <h2>Taylor's Series</h2>
+
+            <p>
+              Approximates a mathematical function around a chosen expansion
+              point a.
+            </p>
+
+            <div class="foundation-equation">
+              \[ P_n(x)= \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!} (x-a)^k \]
+            </div>
+          </article>
+
+          <article class="panel foundation-card">
+            <div class="eyebrow">02 / MACLAURIN SERIES</div>
+
+            <h2>Expansion About Zero</h2>
+
+            <p>
+              A special case of Taylor's series where the expansion point is
+              zero.
+            </p>
+
+            <div class="foundation-equation">
+              \[ P_n(x)= \sum_{k=0}^{n} \frac{f^{(k)}(0)}{k!}x^k \]
+            </div>
+          </article>
+
+          <article class="panel foundation-card">
+            <div class="eyebrow">03 / ACCURACY</div>
+
+            <h2>Approximation Error</h2>
+
+            <p>
+              Measures the difference between the original function and its
+              polynomial approximation.
+            </p>
+
+            <div class="foundation-equation">\[ E(x)=|f(x)-P_n(x)| \]</div>
+          </article>
+
+          <article class="panel foundation-card">
+            <div class="eyebrow">04 / APPLICATIONS</div>
+
+            <h2>Practical Applications</h2>
+
+            <ul class="foundation-applications">
+              <li>Scientific computing</li>
+
+              <li>Engineering approximations</li>
+
+              <li>Numerical methods</li>
+
+              <li>Mathematical modelling</li>
+
+              <li>Physics and simulations</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel foundation-note">
+          <h3>Limitations</h3>
+
+          <p>
+            The accuracy of a polynomial approximation depends on the function,
+            expansion point, polynomial degree and convergence. Increasing the
+            degree does not always guarantee better accuracy.
+          </p>
+        </div>
+
+        <!-- Project Credits -->
+
+        <div class="project-credits">
+          <p>
+            Designed &amp; developed by
+            <strong>Prithvi Nakadi</strong>
+          </p>
+
+          <p>Team SeriesLab · MATHVISTA 2026</p>
+
+          <p>Developed with AI assistance.</p>
+        </div>
+      </section>
+
+      <!-- Visualisation Page -->
+
+      <section id="visualise-page" class="page" hidden>
+        <div class="page-heading">
+          <h1>Graphical Analysis</h1>
+          <p>Explore the accuracy of polynomial approximations.</p>
+        </div>
+
+        <div id="graph-empty" class="panel">
+          <div class="empty-state">
+            <h3>No function selected</h3>
+            <p>Calculate an expansion in the Solver to begin.</p>
+          </div>
+        </div>
+
+        <div id="graph-workspace" hidden>
+          <!-- Selected Function -->
+
+          <div class="panel graph-summary">
+            <div class="eyebrow">SELECTED FUNCTION</div>
+
+            <h3 id="graph-function"></h3>
+
+            <p id="graph-details"></p>
+            <div id="graph-polynomial" class="graph-polynomial"></div>
+          </div>
+
+          <!-- Interactive Controls -->
+
+          <div class="panel live-controls">
+            <div class="live-controls-heading">
+              <h3>Experiment Controls</h3>
+
+              <button type="button" id="reset-experiment">Reset</button>
+            </div>
+
+            <div class="live-control-grid">
+              <div class="live-control">
+                <label for="live-degree">
+                  Polynomial Degree
+                  <span id="live-degree-value">5</span>
+                </label>
+
+                <input
+                  type="range"
+                  id="live-degree"
+                  min="0"
+                  max="8"
+                  step="1"
+                  value="5"
+                />
+              </div>
+
+              <div class="live-control">
+                <label for="live-evaluation">
+                  Evaluation Point
+                  <span id="live-evaluation-value">0.50</span>
+                </label>
+
+                <input
+                  type="range"
+                  id="live-evaluation"
+                  min="-3"
+                  max="3"
+                  step="0.05"
+                  value="0.5"
+                />
+              </div>
+            </div>
+
+            <div class="graph-options">
+              <div class="graph-option">
+                <label for="graph-range"> Graph Range </label>
+
+                <select id="graph-range">
+                  <option value="1">Centre ± 1</option>
+                  <option value="2">Centre ± 2</option>
+                  <option value="3" selected>Centre ± 3</option>
+                  <option value="5">Centre ± 5</option>
+                  <option value="10">Centre ± 10</option>
+                </select>
+              </div>
+
+              <div class="graph-option">
+                <label for="compare-degree"> Compare Polynomial Degree </label>
+
+                <select id="compare-degree">
+                  <option value="none">No comparison</option>
+                  <option value="0">Degree 0</option>
+                  <option value="1">Degree 1</option>
+                  <option value="2">Degree 2</option>
+                  <option value="3">Degree 3</option>
+                  <option value="4">Degree 4</option>
+                  <option value="5">Degree 5</option>
+                  <option value="6">Degree 6</option>
+                  <option value="7">Degree 7</option>
+                  <option value="8">Degree 8</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="live-status" role="status">Adjust the sliders to explore.</p>
+          </div>
+
+          <!-- Numerical Statistics -->
+
+          <div class="graph-statistics">
+            <div class="panel statistic-card">
+              <span>Actual Value</span>
+              <h3 id="graph-actual">—</h3>
+            </div>
+
+            <div class="panel statistic-card">
+              <span>Approximate Value</span>
+              <h3 id="graph-approximate">—</h3>
+            </div>
+
+            <div class="panel statistic-card">
+              <span>Absolute Error</span>
+              <h3 id="graph-error">—</h3>
+            </div>
+
+            <div class="panel statistic-card">
+              <span>Relative Error</span>
+              <h3 id="graph-relative">—</h3>
+            </div>
+          </div>
+
+          <!-- Main Graph -->
+
+          <div class="panel graph-panel">
+            <h3>Function and Polynomial Comparison</h3>
+
+            <div id="graph-container"></div>
+          </div>
+
+          <!-- Error Graph -->
+
+          <details class="panel graph-panel error-panel" id="error-panel">
+            <summary>Absolute Error Analysis</summary>
+
+            <p>
+              Difference between the original function and its polynomial
+              approximation.
+            </p>
+
+            <div id="error-graph"></div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+      <span>SeriesLab © 2026</span>
+
+      <span> Mathematics through computation. </span>
+
+      <span> Python · SymPy · Plotly </span>
+    </footer>
+
+    <script src="/static/solution.js"></script>
+    <script src="/static/graph.js"></script>
+    <script src="/static/experiment.js"></script>
+    <script src="/static/script.js"></script>
+    <script src="/static/interface.js"></script>
+  </body>
+</html>
