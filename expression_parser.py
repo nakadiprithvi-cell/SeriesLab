@@ -1,14 +1,12 @@
 
 import ast
+import math
 import sympy as sp
 
 from math_engine import x
 
 
-# Supported mathematical functions
-
 FUNCTIONS = {
-    # Trigonometric
     "sin": sp.sin,
     "cos": sp.cos,
     "tan": sp.tan,
@@ -17,7 +15,6 @@ FUNCTIONS = {
     "csc": sp.csc,
     "cot": sp.cot,
 
-    # Inverse trigonometric
     "asin": sp.asin,
     "acos": sp.acos,
     "atan": sp.atan,
@@ -26,7 +23,6 @@ FUNCTIONS = {
     "acsc": sp.acsc,
     "acot": sp.acot,
 
-    # Hyperbolic
     "sinh": sp.sinh,
     "cosh": sp.cosh,
     "tanh": sp.tanh,
@@ -35,14 +31,12 @@ FUNCTIONS = {
     "csch": sp.csch,
     "coth": sp.coth,
 
-    # Other functions
     "exp": sp.exp,
     "log": sp.log,
     "ln": sp.log,
     "sqrt": sp.sqrt
 }
 
-# Supported variables and constants
 
 CONSTANTS = {
     "x": x,
@@ -60,8 +54,6 @@ def parse_function(expression):
 
     if len(expression) > 150:
         raise ValueError("Expression is too long.")
-
-    # Convert mathematical symbols
 
     expression = expression.replace("^", "**")
     expression = expression.replace("×", "*")
@@ -82,7 +74,9 @@ def parse_function(expression):
         raise ValueError("Expression is too complex.")
 
     validate_tree(tree.body)
-return convert_node(tree.body)
+
+    return convert_node(tree.body)
+
 
 def validate_tree(node, depth=0):
 
@@ -90,20 +84,29 @@ def validate_tree(node, depth=0):
         raise ValueError("Expression nesting is too deep.")
 
     if isinstance(node, ast.Constant):
+
         if type(node.value) not in (int, float):
             raise ValueError("Invalid number.")
 
         if not -1000000 <= node.value <= 1000000:
-            raise ValueError("Number is outside the allowed range.")
+            raise ValueError(
+                "Number is outside the allowed range."
+            )
+
+        if not math.isfinite(node.value):
+            raise ValueError("Invalid number.")
 
     if isinstance(node, ast.BinOp):
+
         if isinstance(node.op, ast.Pow):
+
             exponent = node.right
 
             if isinstance(exponent, ast.UnaryOp):
                 exponent = exponent.operand
 
             if isinstance(exponent, ast.Constant):
+
                 if type(exponent.value) not in (int, float):
                     raise ValueError("Invalid exponent.")
 
@@ -114,17 +117,17 @@ def validate_tree(node, depth=0):
                 isinstance(exponent, ast.Name)
                 and exponent.id == "x"
             ):
+
                 raise ValueError(
                     "Use a simple numeric exponent or x."
                 )
 
     for child in ast.iter_child_nodes(node):
+
         validate_tree(child, depth + 1)
 
 
 def convert_node(node):
-
-    # Numbers
 
     if isinstance(node, ast.Constant):
 
@@ -138,8 +141,6 @@ def convert_node(node):
         raise ValueError("Invalid number.")
 
 
-    # Variables and constants
-
     if isinstance(node, ast.Name):
 
         if node.id in CONSTANTS:
@@ -150,26 +151,33 @@ def convert_node(node):
         )
 
 
-    # Mathematical operations
-
     if isinstance(node, ast.BinOp):
 
         left = convert_node(node.left)
         right = convert_node(node.right)
 
         if isinstance(node.op, ast.Add):
-            return sp.Add(left, right, evaluate=False)
+
+            return sp.Add(
+                left, right, evaluate=False
+            )
 
         if isinstance(node.op, ast.Sub):
+
             return sp.Add(
-                left, sp.Mul(-1, right),
+                left,
+                sp.Mul(-1, right, evaluate=False),
                 evaluate=False
             )
 
         if isinstance(node.op, ast.Mult):
-            return sp.Mul(left, right, evaluate=False)
+
+            return sp.Mul(
+                left, right, evaluate=False
+            )
 
         if isinstance(node.op, ast.Div):
+
             return sp.Mul(
                 left,
                 sp.Pow(right, -1, evaluate=False),
@@ -181,31 +189,37 @@ def convert_node(node):
             if right.is_number:
 
                 if right.count_ops() > 3:
-                    raise ValueError("Exponent is too complex.")
+                    raise ValueError(
+                        "Exponent is too complex."
+                    )
 
                 if right.is_real is not True:
                     raise ValueError("Invalid exponent.")
 
-                if abs(float(right)) > 100:
-                    raise ValueError("Exponent is too large.")
+                if abs(float(right)) > 20:
+                    raise ValueError(
+                        "Exponent is too large."
+                    )
 
-            return sp.Pow(left, right, evaluate=False)
+            return sp.Pow(
+                left, right, evaluate=False
+            )
 
-
-    # Positive and negative signs
 
     if isinstance(node, ast.UnaryOp):
 
         value = convert_node(node.operand)
 
         if isinstance(node.op, ast.USub):
-            return sp.Mul(-1, value, evaluate=False)
+
+            return sp.Mul(
+                -1, value, evaluate=False
+            )
 
         if isinstance(node.op, ast.UAdd):
+
             return value
 
-
-    # Mathematical functions
 
     if isinstance(node, ast.Call):
 
@@ -220,15 +234,15 @@ def convert_node(node):
 
             argument = convert_node(node.args[0])
 
-            return function(argument, evaluate=False)
+            return function(
+                argument, evaluate=False
+            )
 
 
     raise ValueError(
         "Unsupported mathematical expression."
     )
 
-
-# Test the expression parser
 
 if __name__ == "__main__":
 
@@ -247,6 +261,7 @@ if __name__ == "__main__":
     for example in examples:
 
         try:
+
             result = parse_function(example)
 
             print("Input:", example)
@@ -254,4 +269,5 @@ if __name__ == "__main__":
             print()
 
         except ValueError as error:
+
             print(error)
